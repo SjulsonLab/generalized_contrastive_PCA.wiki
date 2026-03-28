@@ -20,16 +20,6 @@ https://doi.org/10.1371/journal.pcbi.1012747
 
 ---
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="./docs/images/gcpca_LIGHT.svg" width="75%">
-    <source media="(prefers-color-scheme: dark)" srcset="./docs/images/gcpca_DARK.svg" width="75%">
-    <img alt="gcPCA visualization" width="75%">
-  </picture>
-</p>
-
----
-
 ## Installation
 
 ### Python
