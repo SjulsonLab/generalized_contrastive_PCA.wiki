@@ -1,70 +1,111 @@
-# gcPCA Wiki
+# Generalized Contrastive PCA
 
-Welcome to the **Generalized Contrastive PCA (gcPCA)** documentation.
+Generalized contrastive PCA (gcPCA) is a dimensionality reduction method for contrasting datasets. It identifies low-dimensional patterns that are enriched in one experimental condition relative to another. Unlike PCA, which operates on a single dataset, gcPCA enables direct comparisons across conditions.
 
-Generalized contrastive PCA (gcPCA) is a dimensionality reduction method designed to compare high-dimensional datasets collected under different experimental conditions. Unlike traditional PCA, which analyzes a single dataset, gcPCA directly contrasts two conditions to identify patterns that are enriched in one condition relative to the other.
+This repository provides open-source implementations of gcPCA in **Python**, **MATLAB**, and **R**, along with variants designed for different data types.
 
-gcPCA is particularly useful when the goal is to isolate condition-specific structure while suppressing shared or background variation.
-
----
-
-# Key Features
-
-### Hyperparameter-Free
-gcPCA does not require manual hyperparameter tuning. The method automatically determines contrast directions from the data.
-
-### Symmetric Comparison
-Both datasets are treated equally. Neither condition is assumed to be primary or secondary.
-
-### Sparse Solutions
-Optional sparsity improves interpretability by identifying a smaller subset of contributing features.
-
-### Multi-Language Support
-- Python implementation  
-- MATLAB implementation  
-- R implementation (coming soon)
+For full methodological details, see our paper:  
+**Identifying patterns differing between high-dimensional datasets with generalized contrastive PCA**  
+*PLOS Computational Biology*  
+https://doi.org/10.1371/journal.pcbi.1012747
 
 ---
 
-# When to Use gcPCA
+## Key Features
 
-gcPCA is useful for:
-
-- Treatment vs. control comparisons  
-- Neural population analysis across conditions  
-- Gene expression comparisons  
-- Behavioral or experimental condition contrasts  
-- Model representation comparisons  
-- Any multi-condition high-dimensional dataset
+- **Hyperparameter-free** — No manual tuning required  
+- **Symmetric comparison** — Both conditions treated equally  
+- **Sparse solutions** — Improved interpretability  
+- **Multi-language support** — Python, MATLAB, and R  
 
 ---
 
-# Paper
-
-For full methodological details, see:
-
-**Generalized Contrastive PCA**  
-*PLOS Computational Biology*
-
----
-
-# Quick Links
-
-- [Quickstart Guide](Quickstart-Guide)
-- [Installation](Installation)
-- [Conceptual Overview](Conceptual-Overview)
-- [Mathematical Formulation](Mathematical-Formulation)
-- [Code Reference](Code-Reference)
-- [Input Data Guidelines](Input-Data-Guidelines)
-- [Interpreting Results](Interpreting-Results)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./docs/images/gcpca_LIGHT.svg" width="75%">
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/images/gcpca_DARK.svg" width="75%">
+    <img alt="gcPCA visualization" width="75%">
+  </picture>
+</p>
 
 ---
 
-# Installation
-## Python Installation (via Conda)
-1. Install [Conda](https://docs.conda.io/projects/conda/en/stable/user-guide/install/download.html).
-2. Download this repository.
-3. Open a **conda terminal** and navigate to your copy of the repository.
-4. Run the following command:
-   ```bash
-   conda env create -f environment.yml
+## Installation
+
+### Python
+
+Create an environment and install:
+
+```bash
+conda create --name gcPCA python>=3.9
+conda activate gcPCA
+pip install generalized_contrastive_PCA
+```
+
+Or install from this repository
+```bash
+conda env create -f environment.yml
+```
+
+### R
+```R
+install.packages("remotes")
+remotes::install_github(
+  "SjulsonLab/generalized_contrastive_PCA",
+  subdir = "R_package"
+)
+```
+
+### MATLAB
+MATLAB implementation is available in:
+```
+matlab/gcPCA
+```
+Just add the folder to the path.
+
+---
+
+## Quick Example
+
+### Python
+```python
+from generalized_contrastive_PCA import gcPCA
+
+model = gcPCA(method="v4")
+model.fit(Ra, Rb)
+```
+
+### R
+```R
+library(gcpca)
+
+fit <- gcPCA(Ra, Rb, method = "v4")
+pred <- predict(fit)
+```
+
+### MATLAB
+```MATLAB
+[B, S, X] = gcPCA(Ra, Rb, 4);
+```
+
+---
+
+## Citing gcPCA
+
+If gcPCA is useful in your work, please cite:
+
+> de Oliveira, E. F., Garg, P., Hjerling-Leffler, J., Batista-Brito, R., & Sjulson, L. (2025).  
+> Identifying patterns differing between high-dimensional datasets with generalized contrastive PCA.  
+> *PLOS Computational Biology*.  
+> https://doi.org/10.1371/journal.pcbi.1012747
+
+---
+
+## Support
+
+If you encounter issues or have suggestions for improvement, please open a GitHub issue.
+
+You can also contact the authors of the gcPCA manuscript for questions or feedback.
+
+If you find this project helpful, consider giving the repository a ⭐
+
